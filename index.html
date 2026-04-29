@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DentalPro | Equipo Médico Premium</title>
+    <style>
+        :root {
+            --primary-blue: #0077b6;
+            --secondary-blue: #00b4d8;
+            --light-bg: #f8f9fa;
+            --text-dark: #333;
+            --white: #ffffff;
+            --accent-green: #2a9d8f;
+            --border-light: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navegación */
+        nav {
+            background-color: var(--white);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        /* Sección Hero */
+        .hero {
+            background: linear-gradient(rgba(0,119,182,0.8), rgba(0,119,182,0.8)), 
+                        url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=2070') no-repeat center/cover;
+            height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--white);
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 { font-size: 2.8rem; margin-bottom: 10px; }
+        .hero p { font-size: 1.2rem; opacity: 0.9; }
+
+        /* Contenedor Principal */
+        .container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2rem;
+            color: var(--primary-blue);
+        }
+
+        /* Cuadrícula de Productos */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            border: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .product-info {
+            padding: 25px;
+            flex-grow: 1;
+        }
+
+        .product-name {
+            font-size: 1.3rem;
+            margin: 0 0 10px 0;
+            color: var(--text-dark);
+        }
+
+        .product-desc {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-green);
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        /* Lógica del Panel de Detalles */
+        .details-pane {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-in-out;
+            background: #f0f7fa;
+        }
+
+        .details-content {
+            padding: 20px;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-light);
+            line-height: 1.8;
+        }
+
+        .details-pane.active {
+            max-height: 300px;
+        }
+
+        /* Botones */
+        .btn-group {
+            padding: 0 25px 25px 25px;
+        }
+
+        .toggle-btn {
+            background-color: var(--white);
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-bottom: 10px;
+        }
+
+        .toggle-btn:hover {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+
+        .toggle-btn.open {
+            background-color: #444;
+            border-color: #444;
+            color: white;
+        }
+
+        .buy-btn {
+            background-color: var(--accent-green);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        /* Pie de página */
+        footer {
+            background: #1a1a1a;
+            color: #ccc;
+            text-align: center;
+            padding: 50px 20px;
+            margin-top: 80px;
+        }
+
+        footer strong { color: white; }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">DentalPro Equipos</div>
+        <div class="nav-links">
+            <a href="#">Inicio</a>
+            <a href="#">Productos</a>
+            <a href="#">Financiamiento</a>
+            <a href="#">Soporte</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Herramientas de Precisión para Sonrisas Perfectas</h1>
+        <p>Equipo médico confiable, esterilizado y de alto rendimiento para su clínica.</p>
+    </header>
+
+    <div class="container">
+        <h2 class="section-title">Inventario Dental Esencial</h2>
+        
+        <div class="product-grid">
+            
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&q=80&w=800" alt="Sillón Dental" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">Sillón Dental Ergo-Comfort</h3>
+                    <p class="product-desc">Sistema hidráulico inteligente con posiciones programables y tapicería de lujo.</p>
+                    <span class="product-price">$4,250.00</span>
+                </div>
+                
+                <div class="btn-group">
+                    <button class="toggle-btn" onclick="toggleDetails(this)">Ver Especificaciones</button>
+                    <button class="buy-btn">Añadir a Cotización</button>
+                </div>
+
+                <div class="details-pane">
+                    <div class="details-content">
+                        <strong>Modelo:</strong> Serie EC-2026<br>
+                        <strong>Movimiento:</strong> Ajustable en 12 posiciones<br>
+                        <strong>Dimensiones:</strong> 195cm x 75cm<br>
+                        <strong>Certificación:</strong> Grado Médico ISO 13485<br>
+                        <strong>Peso:</strong> 145kg
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=800" alt="Escáner Intraoral" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">Escáner Intraoral HD</h3>
+                    <p class="product-desc">Impresiones 3D rápidas y precisas con sincronización en la nube en tiempo real.</p>
+                    <span class="product-price">$1,899.00</span>
+                </div>
+
+                <div class="btn-group">
+                    <button class="toggle-btn" onclick="toggleDetails(this)">Ver Especificaciones</button>
+                    <button class="buy-btn">Añadir a Cotización</button>
+                </div>
+
+                <div class="details-pane">
+                    <div class="details-content">
+                        <strong>Resolución:</strong> 4K UHD Óptica<br>
+                        <strong>Velocidad:</strong> 35 fps<br>
+                        <strong>Formatos:</strong> STL, PLY, OBJ<br>
+                        <strong>Peso:</strong> 240g (Pieza de mano ergonómica ligera)
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1445527815219-ecbfec67492e?auto=format&fit=crop&q=80&w=800" alt="Lámpara Quirúrgica" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">Lámpara LED Quirúrgica</h3>
+                    <p class="product-desc">Tecnología avanzada sin sombras con intensidad ajustable y sensores de movimiento.</p>
+                    <span class="product-price">$895.00</span>
+                </div>
+
+                <div class="btn-group">
+                    <button class="toggle-btn" onclick="toggleDetails(this)">Ver Especificaciones</button>
+                    <button class="buy-btn">Añadir a Cotización</button>
+                </div>
+
+                <div class="details-pane">
+                    <div class="details-content">
+                        <strong>Iluminación:</strong> 120,000 Lux<br>
+                        <strong>Temp. Color:</strong> 4500K - 5500K<br>
+                        <strong>Vida Útil LED:</strong> 50,000 horas<br>
+                        <strong>Montaje:</strong> Opciones para techo o pared
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>DentalPro Equipos</strong> | Calidad en la que puede confiar</p>
+        <p>Plaza Médica 123, Suite 400 | Teléfono: (555) 012-3456</p>
+        <p style="font-size: 0.8rem; margin-top: 20px;">&copy; 2026 Medical Supplies International.</p>
+    </footer>
+
+    <script>
+        function toggleDetails(button) {
+            const card = button.closest('.product-card');
+            const pane = card.querySelector('.details-pane');
+            
+            pane.classList.toggle('active');
+            
+            if (pane.classList.contains('active')) {
+                button.textContent = "Ocultar Especificaciones";
+                button.classList.add('open');
+            } else {
+                button.textContent = "Ver Especificaciones";
+                button.classList.remove('open');
+            }
+        }
+    </script>
+
+</body>
+</html>
